@@ -1,0 +1,868 @@
+:root{--ds-background-1: #ffffff;--ds-background-2: #f4f8fd;--ds-background-3: #dacbc0;--ds-ink: #14345f;--ds-ink-2: #1d4f8f;--ds-ink-3: rgba(20, 52, 95, .62);--ds-ink-4: rgba(20, 52, 95, .28);--ds-page: #e4edf8;--ds-hairline: rgba(20, 52, 95, .12);--ds-muted: #eef4fc;--ds-primary: #4b93f7;--ds-on-primary: #ffffff;--ds-radius: 12px;--ds-radius-compact: 8px;--ds-control: 44px;--ds-control-compact: 32px;--ds-font-display: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;--ds-font-text: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif}*{box-sizing:border-box}html,body{margin:0;padding:0;min-height:100%}body{font-family:var(--ds-font-text);color:var(--ds-ink);background:#e4edf8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}#root{min-height:100vh}.file-card{width:100%;max-width:1040px;margin:0 auto;padding:22px 18px 48px;display:flex;flex-direction:column;gap:18px}.file-card[data-width=phone]{max-width:390px}.file-header{display:flex;flex-direction:column;gap:6px}.file-title{margin:0;font-family:var(--ds-font-display);font-weight:700;font-size:32px;line-height:1.2;color:var(--ds-ink)}.file-fact{margin:0;font-size:16px;color:var(--ds-ink-2);font-weight:500}.file-intro{margin:0;font-size:17px;line-height:1.5;color:var(--ds-ink-2)}.file-group{display:flex;flex-direction:column;gap:12px}.file-group-heading{margin:0;font-family:var(--ds-font-display);font-weight:700;font-size:24px;line-height:1.25;color:var(--ds-ink)}.file-group-label{font-size:15px;color:var(--ds-ink-2)}.file-p{margin:0;font-size:17px;line-height:1.55;color:var(--ds-ink)}.file-caption{margin:0;font-size:15px;line-height:1.45;color:var(--ds-ink-2)}.file-closing{margin:0;font-size:16px;color:var(--ds-ink-2)}.file-link{color:#1d5fd0;text-decoration:underline;text-underline-offset:2px}.file-facts{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 14px;margin:0;padding:0}.file-facts dt{font-size:16px;color:var(--ds-ink-2)}.file-facts dd{margin:0;font-size:19px;font-weight:500;color:var(--ds-ink)}.file-callout{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#eef4fc;border:1px solid rgba(75,147,247,.35);color:var(--ds-ink)}.file-callout-title{margin:0;font-size:16px;font-weight:700}.file-callout-body{font-size:16px;line-height:1.5}.file-callout[data-tone=warning]{background:#fff8e6;border-color:#be8c0066}.file-callout[data-tone=danger]{background:#fdeceb;border-color:#d9534f73}.file-control{display:flex;flex-direction:column;gap:6px;min-width:0}.file-control-label{font-size:16px;line-height:1.25;color:var(--ds-ink)}.file-field{width:100%;font:inherit;font-size:18px;line-height:1.3;padding:10px 12px;min-height:var(--ds-control);border-radius:var(--ds-radius);border:1px solid var(--ds-hairline);background:#fff;color:var(--ds-ink);-webkit-appearance:none;appearance:none}.file-field:focus{outline:none;border-color:#4b93f7;box-shadow:0 0 0 3px #4b93f740}.file-field:disabled{opacity:.6}.file-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--ds-control);padding:10px 16px;font:inherit;font-size:18px;font-weight:600;line-height:1.2;border-radius:var(--ds-radius);border:1px solid var(--ds-hairline);background:#fff;color:var(--ds-ink);text-decoration:none;cursor:pointer;transition:background-color .12s ease,opacity .12s ease;-webkit-tap-highlight-color:transparent;text-align:center}.file-button:hover{background:#f2f7fe}.file-button:disabled{opacity:.45;cursor:default}.file-button.is-compact{min-height:var(--ds-control-compact);padding:6px 11px;font-size:15px;border-radius:10px}.file-button.is-pill{border-radius:999px}.file-choice-row{display:flex;flex-wrap:wrap;gap:8px}.fs-syncbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));font-size:14px;font-weight:600;color:#7a5900;background:#fff4c2;border-top:1px solid rgba(122,89,0,.25)}.fs-syncbar.is-busy{color:#1d4f8f;background:#e8f1fe;border-top-color:#4b93f759}.fs-setup{display:flex;flex-direction:column;gap:14px;padding:22px 18px 60px;max-width:560px;margin:0 auto}.fs-setup .file-callout-body{font-size:15px}.fs-gear{position:fixed;inset-inline-start:10px;bottom:10px;z-index:30;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(75,147,247,.45);background:#ffffffd9;color:#1d4f8f;font-size:18px;cursor:pointer}:root{--ds-success: #4b93f7;--ds-success-wash: rgba(75, 147, 247, .12);--ds-teal: #4b93f7;--ds-primary: #4b93f7;--ds-on-primary: #ffffff;--accent: 213 91% 63%;--accent-foreground: 0 0% 100%;--ring: 213 91% 63%;--collect-tint: #e5f1fd}.file-title{font-size:32px}.file-fact{font-size:16px}.file-group-heading{font-size:24px}.file-control-label{font-size:16px}.file-button{font-size:18px}.file-caption{font-size:15px}.file-field{font-size:18px}.file-closing,.file-facts dt{font-size:16px}.file-facts dd{font-size:19px;font-weight:500}.collect-client-name{font-size:19px}.collect-client-meta,.collect-client-stats{font-size:15px}.collect-coords-text{font-size:14px}.file-choice-row .file-button{font-size:17px}.collect-primary{display:inline-flex}.collect-status-buttons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:16px;align-items:stretch}.collect-status-buttons .collect-primary,.collect-status-buttons .collect-tint{display:flex;min-width:0}.collect-status-buttons .file-button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;line-height:1.25;padding-left:2px;padding-right:2px;white-space:normal;text-align:center}.collect-stat-icon{display:block;line-height:0;margin-bottom:3px}.collect-stat-icon svg{width:28px;height:28px;display:block;fill:currentColor}.collect-stat-label{display:flex;align-items:center;justify-content:center;min-height:2.5em;font-weight:600;text-wrap:balance}.collect-stat-count{display:block;font-size:19px;font-weight:700}.collect-tint .file-button{background:var(--collect-tint);color:#1d4f8f;border-color:#4b93f780}.collect-nav .file-choice-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto}.collect-nav .file-choice-row .file-button{flex:0 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}.collect-tab-row{display:flex;flex-wrap:nowrap;gap:6px}.collect-tab{display:flex;flex:1 1 0;min-width:0;height:auto}.collect-tab .file-button{flex:1 1 auto;width:100%;height:auto;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 2px;font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap}.collect-tab.is-active .file-button{background:#4b93f7;color:#fff;border-color:transparent}.collect-tab-icon{display:block;line-height:0;margin-bottom:0}.collect-tab-icon svg{width:36px;height:30px;display:block;fill:none;stroke:currentColor}.collect-tab-text{display:block}.collect-primary .file-button{background:#4b93f7;color:#fff;border-color:transparent}.collect-primary .file-button:disabled{opacity:.45}.file-field{background:var(--collect-tint);border:1px solid rgba(75,147,247,.55);border-radius:12px;color:#123a63;box-shadow:none}.file-field::placeholder{color:#1d4f8f80}.file-field:focus,.file-field:focus-visible{border-color:#4b93f7;box-shadow:0 0 0 3px #4b93f740;outline:none}.file-button{background:var(--collect-tint);border:1px solid rgba(75,147,247,.55);border-radius:12px;color:#1d4f8f;box-shadow:none}.file-button:hover{background:#d7e8fd}.file-choice-row .file-button[aria-pressed=true],.file-choice-row .file-button[aria-selected=true],.file-choice-row .file-button[aria-current=page],.file-choice-row .file-button[aria-current=true],.file-choice-row .file-button[data-active=true],.file-choice-row .file-button[data-state=active],.file-choice-row .file-button[data-selected=true],.file-choice-row .file-button.is-active,.file-choice-row .file-button.is-selected,.file-choice-row .file-button.file-button--primary,.file-choice-row .file-button.file-button-primary,.file-choice-row .file-button[data-variant=primary]{background:#4b93f7;border-color:transparent;color:#fff}.collect-primary .file-button{background:#4b93f7;border-color:transparent;border-radius:12px;color:#fff}.collect-primary .file-button:hover{background:#3d87ef}.collect-icon-btn{background:var(--collect-tint);border:1px solid rgba(75,147,247,.55);border-radius:14px;color:#1d4f8f}html,body,#root{margin:0;min-height:100%}body,.file-card{background:linear-gradient(180deg,#e4edf8,#d9e4f2) fixed}.collect-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.collect-field-wide{grid-column:1 / -1}.collect-fields label{font-size:16px}.collect-fields input{padding-top:7px;padding-bottom:7px}.collect-result{display:grid;gap:16px;margin-top:8px}.collect-summary{display:flex;gap:8px;margin:10px 0 4px;align-items:stretch}.collect-summary-grid{flex-wrap:wrap}.collect-summary-grid .collect-summary-box{flex:1 1 calc(33.333% - 6px)}.collect-summary-half{flex-wrap:wrap}.collect-summary-half .collect-summary-box{flex:1 1 calc(50% - 4px)}.collect-summary-box{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:12px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.55);text-align:center}.collect-summary-label{font-size:14px;line-height:1.2;font-weight:600;color:#1d4f8f}.collect-summary-value{font-size:16px;line-height:1.2;font-weight:700;color:#14345f;white-space:nowrap}.collect-summary-unit{font-size:10px;font-weight:600;margin-inline-start:3px;color:#1d4f8f}.collect-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.collect-picker{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.collect-picker-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}.collect-picker-row>button{flex:1 1 150px;min-width:0;white-space:normal;height:auto;line-height:1.35}.collect-picker-row>a{flex:0 0 auto;white-space:nowrap}.collect-coords{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border:1px solid rgba(75,147,247,.25);border-radius:10px;background:var(--collect-tint)}.collect-coords-text{flex:1;min-width:0;font-size:14px;color:var(--ds-ink-2);word-break:break-all;direction:ltr;text-align:left}.collect-ltr input{direction:ltr;text-align:left}.collect-form-block{margin-top:20px;padding-top:16px;border-top:1px solid var(--ds-hairline)}.collect-clients,.collect-visits{list-style:none;margin:12px 0 0;padding:0}.collect-client,.collect-visit{padding:14px 0;border-bottom:1px solid var(--ds-hairline)}.collect-client:last-child,.collect-visit:last-child{border-bottom:none}.collect-client-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.collect-contact-icons{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.collect-contact-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid transparent;text-decoration:none;line-height:0;-webkit-tap-highlight-color:transparent}.collect-contact-icon svg{width:17px;height:17px;display:block;fill:currentColor}.collect-contact-wa{background:#25d366;color:#fff}.collect-contact-call{background:#4b93f7;color:#fff}.collect-contact-sms{background:var(--collect-tint);border-color:#4b93f78c;color:#1d4f8f}.collect-contact-icon:active{opacity:.72}.collect-client-name{font-weight:600;color:var(--ds-ink)}.collect-client-place{font-size:15px;font-weight:500;color:var(--ds-ink-2)}.collect-client-meta{color:var(--ds-ink-2);font-size:15px}.collect-client-stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;color:var(--ds-ink-2);font-size:15px}.collect-client-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.collect-edit-tint{display:inline-flex}.collect-edit-tint .file-button{color:#1d5fd0;border-color:#1d5fd080;background:#1d5fd014}.collect-delete-tint{display:inline-flex}.collect-delete-tint .file-button{color:#e0574c;border-color:#e0574c80;background:#e0574c17}.collect-client-name{font-size:20px;font-weight:700;line-height:1.35}
+.fs-card-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:1px 0 2px}
+.fs-card-amt{font-size:19px;font-weight:800;color:#12325c;line-height:1.25}
+.fs-card-amt.is-none{font-size:15px;font-weight:700;color:#7b8ea8}
+.fs-card-sep{color:#9db3cd;font-size:14px;font-weight:700}
+.fs-card-days{font-size:14px;font-weight:700;color:#1d4f8f}.collect-client-head{gap:6px 10px}.collect-client-head .file-p{margin:0;margin-inline-start:auto}.collect-status-pill{font-size:13px;font-weight:600;line-height:1.6;padding:1px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}.collect-status-pill.is-live{background:#e3f6e9;color:#146b3a;border-color:#146b3a47}.collect-status-pill.is-broken{background:#fff4c2;color:#7a5900;border-color:#7a590052}.collect-status-pill.is-out{background:#8b1b1b;color:#fff5f5;border-color:#5a0c0c73}.collect-status-pill.is-possible{background:var(--collect-tint);color:#1d4f8f;border-color:#4b93f773}.collect-pin{font-size:13px;line-height:1}.collect-visit-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.collect-visit-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.4);min-width:0}.collect-visit-cell .collect-cell-k{font-size:12px;font-weight:600;color:#1d4f8f;line-height:1.3;text-align:center}.collect-visit-num{font-size:19px;font-weight:700;color:#14345f;line-height:1.25;white-space:nowrap}.collect-filter-row .file-choice-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto}.collect-filter-row .file-choice-row .file-button{flex:0 0 auto;font-size:15px;padding-left:9px;padding-right:9px;white-space:nowrap}.collect-client .collect-client-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:8px;font-size:15px}.collect-cell{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}.collect-cell-wide{grid-column:1 / -1}.collect-cell-k{font-size:13px;color:var(--ds-ink-2)}.collect-cell-v{font-size:17px;font-weight:600;color:var(--ds-ink)}.collect-cell-wide .collect-cell-v{font-size:16px;font-weight:500;white-space:nowrap}@media (min-width: 768px){.collect-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.collect-visit-cells{grid-template-columns:repeat(4,minmax(0,1fr))}}.collect-camera{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:2px 0 12px}.collect-save-block{display:block;width:100%;margin-top:14px}.collect-save-block .file-button{width:100%;min-height:56px;border-radius:14px;font-size:18px}.collect-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:14px;border:1px solid rgba(75,147,247,.55);background:var(--collect-tint);color:#1d4f8f;cursor:pointer}.collect-icon-btn svg{width:30px;height:30px}
+.collect-icon-btn img{width:36px;height:30px;display:block;object-fit:contain}.collect-search-group .file-group-heading,.collect-add-group .file-group-heading{display:none}.collect-add-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:0}.collect-add-head .collect-camera{margin:0}.collect-add-headline{display:block;padding:0 2px;color:#14345f}.collect-add-label{display:inline-block;font-size:23px;font-weight:700;line-height:1.2}.collect-search-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:52px;padding:4px 6px;box-sizing:border-box;border-radius:12px;background:#e8f1fe;border:1px solid #c9ddf8;color:#14345f;font-size:14px;font-weight:700;line-height:1.15;text-align:center}.collect-search-chip-icon{display:inline-flex;width:17px;height:17px}.collect-search-chip-icon svg{width:17px;height:17px;display:block;fill:currentColor}.collect-search-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.collect-search-row .file-control{display:flex;flex-direction:column;gap:6px}.collect-search-row .file-control,.collect-pair .file-control{min-width:0}.file-control-label{font-weight:700;color:#14345f}.collect-search-row .file-control-label{font-size:15px;line-height:1.2}.collect-search-row .file-field{font-weight:600}.collect-search-row .file-field::placeholder{font-weight:600;color:#1d4f8f8c}.collect-save-block .file-button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.collect-save-icon{display:block;line-height:0}.collect-save-icon svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor}.collect-search-row .file-field,.collect-pair .file-field{width:100%;box-sizing:border-box;padding-left:8px;padding-right:8px}.collect-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.collect-pair .file-control-label{font-size:16px;line-height:1.2}.collect-icon-btn-file{position:relative;overflow:hidden;cursor:pointer}.collect-file-overlay{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.collect-photo-action.is-busy .collect-file-overlay{pointer-events:none}.collect-photo-action{display:inline-flex;flex-direction:column;align-items:center;gap:5px}.collect-photo-label{font-size:15px;line-height:1.1;font-weight:700;color:#14345f}.collect-icon-btn:disabled{opacity:.5;cursor:default}.collect-camera-btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ds-ink);color:var(--ds-page);font-size:16px;font-weight:600;cursor:pointer}.collect-camera-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.collect-camera-btn.is-busy{opacity:.6;pointer-events:none}.collect-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.collect-photo{display:block;width:100%;max-width:420px;margin:12px 0 4px;border-radius:12px;border:1px solid var(--ds-hairline)}.collect-thumb{display:block;width:100%;max-width:240px;margin-top:10px;border-radius:10px;border:1px solid var(--ds-hairline)}.collect-client-archived .collect-client-name{color:var(--ds-ink-2);text-decoration:line-through}.collect-search-row{align-items:start}.collect-search-row .file-control{height:auto}.collect-search-row .file-control-label{display:block}.collect-search-row .collect-search-chip{height:78px;min-height:0;flex:0 0 auto;gap:4px;padding:8px 5px 4px;font-size:14px;line-height:1.18;justify-content:flex-start}.collect-search-row .collect-search-chip-icon{flex:0 0 auto}@media (max-width: 359px){.collect-search-row .collect-search-chip{font-size:12px;padding:8px 3px 4px}}.collect-add-group .file-group{gap:20px}.collect-search-block{display:flex;flex-direction:column;gap:12px;margin:0}.collect-search-block .file-control{gap:0}.collect-search-block .file-control-label{display:block;height:0;line-height:0;margin:0;padding:0;overflow:hidden}.collect-client-search{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;flex-wrap:nowrap}.collect-client-search-label{flex:1 1 auto;min-width:0;font-size:16px;font-weight:700;line-height:1.3;color:#14345f;padding:0}.collect-camera-inline{margin:0;gap:8px;flex:0 0 auto;flex-wrap:nowrap}.collect-client-search:has(.collect-camera-inline) .collect-client-search-label{margin-bottom:22px}.collect-selected{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.55)}.collect-selected-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.collect-selected-k{font-size:14px;font-weight:700;color:#14345fb8}.collect-selected-name{font-size:24px;font-weight:700;line-height:1.25;color:#123a63}.collect-selected-place{font-size:16px;font-weight:600;color:#1d4f8f}.collect-install-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.collect-install-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.45)}.collect-install-main{min-width:0;display:flex;flex-direction:column;gap:2px}.collect-install-name{font-size:19px;font-weight:700;color:#123a63}.collect-install-line{font-size:15px;color:#1d4f8f;overflow-wrap:anywhere}.collect-install-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}.collect-danger .file-button{border-color:#d9534f;color:#b02a25;background:#fdeceb}.collect-month-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.collect-month-row{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.45)}.collect-month-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.collect-month-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.collect-month-cells .collect-visit-num{font-size:16px}.collect-month-cells .collect-cell-k{font-size:12px}.collect-store-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.collect-store-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.45)}.collect-store-row.is-low{border-color:#d9534f;background:#fdeceb}.collect-store-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.collect-store-name{font-size:19px;font-weight:700;color:#123a63}.collect-store-kind{font-size:13px;font-weight:700;color:#1d4f8f;background:#e8f1fe;border:1px solid #c9ddf8;border-radius:999px;padding:2px 8px}.collect-store-low{font-size:13px;font-weight:700;color:#b02a25}.collect-store-note{font-size:15px;color:#1d4f8f}.collect-store-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px}.collect-store-qty{grid-column:1;grid-row:1;display:inline-flex;align-items:baseline;gap:4px}.collect-store-num{font-size:22px;font-weight:700;color:#14345f}.collect-store-unit{font-size:13px;color:#1d4f8f}.collect-store-min{grid-column:1;grid-row:2;font-size:14px;color:#1d4f8f}.collect-store-actions{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}.collect-pending-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.collect-pending-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.45)}.collect-pending-main{min-width:0;display:flex;flex-direction:column;gap:2px}.collect-pending-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.collect-pending-meta{font-size:14px;color:#1d4f8f}.collect-log-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.collect-log-row{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:#f7fafd;border:1px solid rgba(75,147,247,.3)}.collect-log-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.collect-log-action{font-size:13px;font-weight:700;color:#fff;background:#4b93f7;border-radius:999px;padding:2px 9px}.collect-log-kind{font-size:13px;font-weight:700;color:#1d4f8f}.collect-log-ts{font-size:13px;color:#5b6b7f;margin-inline-start:auto}.collect-log-detail{font-size:15px;font-weight:600;color:#14345f;overflow-wrap:anywhere}.collect-log-device{font-size:12px;color:#5b6b7f}.collect-counter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.collect-counter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 8px;border-radius:14px;background:var(--collect-tint);border:1px solid rgba(75,147,247,.5)}.collect-counter-label{font-size:13px;font-weight:700;color:#1d4f8f;text-align:center;line-height:1.2}.collect-counter-num{font-size:26px;font-weight:700;color:#14345f;line-height:1.1}.collect-counter-actions{display:inline-flex;align-items:center;gap:6px}.collect-counter-input{width:92px;text-align:center;font-size:24px;font-weight:700;color:#14345f;background:#fff;border:1px solid rgba(75,147,247,.55);border-radius:10px;padding:2px 6px;box-sizing:border-box}.collect-counter-input:focus{outline:none;border-color:#4b93f7;box-shadow:0 0 0 3px #4b93f740}.collect-store-qty-input{width:72px;text-align:center;font-size:20px;font-weight:700;color:#14345f;background:#fff;border:1px solid rgba(75,147,247,.55);border-radius:10px;padding:2px 4px;box-sizing:border-box}.collect-store-qty-input:focus{outline:none;border-color:#4b93f7;box-shadow:0 0 0 3px #4b93f740}.collect-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* بطاقة العميل: سطر اللوكيشن تحت الاسم + زرار العنوان اللي بيفتح الخرايط */
+.fs-place-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 2px;direction:rtl;width:100%;}
+.fs-loc-line{flex:1 1 100%;font-size:13px;line-height:1.55;color:#5b6b82;word-break:break-word;}
+.fs-addr-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:1px solid #b9d3f2;background:#eef5ff;color:#2f6fd0;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;}
+.fs-addr-btn::before{content:"📍";font-size:12px;}
+.fs-addr-plain{background:#f2f5f9;border-color:#dbe4ee;color:#5b6b82;cursor:default;}
+
+/* v8-7: أيقونة فوق النص لأزرار العملاء وشرائح الحالة */
+.collect-actions .file-button:has(.fs-action-icon){flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding-top:7px;padding-bottom:7px}
+.fs-action-icon{display:block;line-height:0}
+.fs-action-icon svg{width:20px;height:20px;display:block;fill:currentColor}
+.fs-action-label{display:block;line-height:1.25;text-align:center}
+.collect-filter-row .file-choice-row .file-button:has(.fs-chip-icon){flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:7px 9px;line-height:1.2;white-space:normal}
+.fs-chip-icon{display:block;line-height:0}
+.fs-chip-icon svg{width:20px;height:20px;display:block;fill:currentColor}
+.fs-chip-label{display:block;text-align:center}
+
+/* v8-7: أيقونات العناوين وحقول التحصيل */
+.fs-head-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:#1d4f8f;flex:0 0 auto}
+.fs-head-icon svg{width:22px;height:22px;display:block;fill:currentColor}
+.fs-label-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-end:6px;color:#1d4f8f;vertical-align:-3px}
+.fs-label-icon svg{width:18px;height:18px;display:block;fill:currentColor}
+.fs-label-icon-dark{color:#111}
+.file-group-heading{display:flex;align-items:center;gap:8px}
+.collect-add-headline{display:flex;align-items:center;gap:8px}
+.file-control-label{display:inline-flex;align-items:center}
+
+/* v8-7b: placeholder للحقول + أيقونة وزن أكبر + تقليل المسافات */
+.fs-label-icon{width:22px;height:22px;margin-inline-end:7px}
+.fs-label-icon svg{width:22px;height:22px}
+.collect-search-row .file-field{min-height:40px;height:40px;padding-top:5px;padding-bottom:5px;font-size:15px}
+.file-field::placeholder{color:#1d4f8f9e;font-weight:600;font-size:15px;opacity:1}
+.collect-search-block{gap:8px}
+.collect-add-group{margin-top:-6px}
+.collect-add-head{margin-bottom:2px}
+
+/* v8-7b: شرائح الحالة — ألوان وعدد */
+.collect-filter-row .file-button:has(.fs-chip-inner){flex-direction:row;align-items:stretch;justify-content:center;padding:5px 8px}
+.fs-chip-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.fs-chip-count{display:block;font-size:16px;font-weight:800;line-height:1.1}
+.collect-filter-row .file-button:has(.fs-tone-live):not([aria-pressed=true]):not([aria-selected=true]){background:#e3f6e9;border-color:#146b3a66;color:#146b3a}
+.collect-filter-row .file-button:has(.fs-tone-broken):not([aria-pressed=true]):not([aria-selected=true]){background:#fff4c2;border-color:#be8c0066;color:#8a6a00}
+.fs-tone-live{color:#146b3a}
+.fs-tone-broken{color:#8a6a00}
+.collect-filter-row .file-button[aria-pressed=true] .fs-tone-live,.collect-filter-row .file-button[aria-pressed=true] .fs-tone-broken{color:#fff}
+
+/* v8-7b: عدد إنزالات محتملة أبيض */
+.fs-chip-count-white{background:#1d4f8f;color:#fff;border-radius:999px;padding:0 8px;min-width:22px;text-align:center}
+
+/* v8-9: كارت أضيق + أزرار الكارت الخمسة في صف واحد */
+.collect-client{padding:10px 0}
+.collect-client-head{gap:4px 8px}
+.fs-place-row{margin:2px 0 0;gap:6px}
+.collect-client .collect-client-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:4px}
+.collect-client .collect-cell{grid-column:auto;align-items:center;text-align:center}
+.collect-client .collect-cell-wide{grid-column:auto}
+.collect-client .collect-cell-wide .collect-cell-v{white-space:normal}
+.collect-client .collect-cell-k{font-size:12px}
+.collect-client .collect-cell-v{font-size:15px}
+.collect-client-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:7px}
+.collect-client-actions>*{min-width:0;display:flex}
+.collect-client-actions .file-button{width:100%;min-width:0;min-height:38px;padding:5px 1px;font-size:12.5px;white-space:nowrap;border-radius:10px}
+
+/* v8-10: ملخص اليوم في الرئيسية */
+.fs-daily{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:14px;background:#eef5ff;border:1px solid rgba(75,147,247,.38)}
+.fs-daily-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#1d4f8f}
+.fs-daily-date{font-size:12px;font-weight:600;color:#5b6b7f}
+.fs-daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fs-daily-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:12px;background:#fff;border:1px solid #dbe7f7;text-align:center;min-width:0}
+.fs-daily-k{font-size:12px;font-weight:700;color:#1d4f8f;line-height:1.2}
+.fs-daily-v{font-size:16px;font-weight:800;color:#14345f;line-height:1.15;white-space:nowrap}
+.fs-daily-s{font-size:11px;font-weight:600;color:#5b6b7f;line-height:1.2}
+
+/* v8-11: تنبيه "ماحصلناش من مدة" + تقرير البلدان */
+.fs-stale{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;background:#f4f7fb;border:1px solid #dbe7f7;color:#1d4f8f;text-align:right;font:inherit;cursor:pointer}
+.fs-stale.is-on{background:#e5f1fd;border-color:#4b93f780;color:#1d4f8f}
+.fs-stale-icon{display:inline-flex;flex:0 0 auto;width:22px;height:22px}
+.fs-stale-icon svg{width:22px;height:22px;display:block;fill:currentColor}
+.fs-stale-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.fs-stale-k{font-size:14px;font-weight:800;line-height:1.25}
+.fs-stale-s{font-size:12px;font-weight:600;color:#5b6b7f;line-height:1.2}.fs-stale.is-on .fs-stale-s{color:#1d4f8f}
+.fs-stale-n{flex:0 0 auto;font-size:20px;font-weight:800;line-height:1}
+.fs-towns{display:flex;flex-direction:column;gap:8px}
+.fs-town-list{display:flex;flex-direction:column;gap:6px}
+.fs-town-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #dbe7f7;font:inherit;text-align:right;cursor:pointer}
+.fs-town-total{background:#eef5ff;border-color:#b9d3f2;font-weight:800;cursor:default}
+.fs-town-name{font-size:14px;font-weight:800;color:#14345f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-town-cell{font-size:12px;font-weight:700;color:#1d4f8f;text-align:center;white-space:nowrap}
+.fs-town-out{color:#b02a25}
+
+/* v8-12: تقويم الزيارات في التقارير */
+.fs-cal{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:#fff;border:1px solid #dbe7f7}
+.fs-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fs-cal-title{font-size:15px;font-weight:800;color:#14345f}
+.fs-cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid rgba(75,147,247,.55);background:#eef5ff;color:#1d4f8f;font-size:18px;font-weight:800;line-height:1;cursor:pointer}
+.fs-cal-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.fs-cal-wd span{font-size:11px;font-weight:700;color:#5b6b7f;text-align:center}
+.fs-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.fs-cal-pad{display:block;min-height:38px}
+.fs-cal-d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:38px;padding:2px;border-radius:10px;border:1px solid #e3ebf6;background:#f7fafd;color:#14345f;font:inherit;cursor:pointer}
+.fs-cal-d.has{background:#e3f6e9;border-color:#146b3a55;color:#146b3a;font-weight:800}
+.fs-cal-d.is-sel{background:#4b93f7;border-color:transparent;color:#fff}
+.fs-cal-num{font-size:13px;font-weight:700;line-height:1}
+.fs-cal-badge{font-size:10px;font-weight:800;line-height:1;padding:1px 4px;border-radius:999px;background:#1d4f8f;color:#fff}
+.fs-cal-d.is-sel .fs-cal-badge{background:#fff;color:#1d4f8f}
+.fs-cal-day{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid #e3ebf6}
+.fs-cal-day-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:#1d4f8f}
+.fs-cal-day-c{font-size:12px;font-weight:700;color:#5b6b7f}
+.fs-cal-day-list{display:flex;flex-direction:column;gap:5px}
+.fs-cal-day-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;background:#f7fafd;border:1px solid #e3ebf6;font:inherit;text-align:right;cursor:pointer}
+.fs-cal-i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#eef5ff;color:#1d4f8f;font-size:11px;font-weight:800}
+.fs-cal-name{font-size:14px;font-weight:700;color:#14345f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-cal-amt{font-size:12px;font-weight:800;color:#146b3a;white-space:nowrap}
+.fs-cal-t{font-size:11px;color:#5b6b7f;white-space:nowrap}
+
+/* v8-12: العنوان جوه سطر الاسم */
+.collect-client-head .fs-addr-inline{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+.fs-addr-k{font-size:12px;font-weight:800;color:#5b6b7f;white-space:nowrap}
+.fs-addr-inline .fs-addr-btn{padding:3px 9px;font-size:12px;border-radius:999px}
+.fs-addr-inline .fs-addr-btn::before{font-size:11px}
+.fs-place-row{margin:1px 0 0}
+
+/* v8-13: تقويم — اتجاه وشبكة */
+.fs-cal-grid,.fs-cal-wd{direction:rtl}
+.fs-cal-pad{display:block;min-height:38px;visibility:hidden}
+
+/* v8-14: مسحوب بدل سلة المحذوفات */
+.fs-tint-red .file-button{background:#fdeceb;border-color:#d9534f73;color:#b02a25}
+.fs-tint-red .file-button:hover{background:#fbdcd9}
+.fs-tint-red .collect-stat-count{color:#b02a25}
+
+/* v8-15: لمبة حالة قبل الاسم */
+.fs-lamp{display:inline-block;width:11px;height:11px;border-radius:50%;flex:0 0 auto;margin-inline-end:6px;vertical-align:middle}
+.fs-lamp-live{background:#22c55e;box-shadow:0 0 6px 2px rgba(34,197,94,.6)}
+.fs-lamp-broken{background:#f5c518;box-shadow:0 0 6px 2px rgba(245,197,24,.65)}
+.fs-lamp-out{background:#ef4444;box-shadow:0 0 6px 2px rgba(239,68,68,.6)}
+
+/* v8-50: شيب العنوان بأيقونة SVG وحجم أكبر، وشيل سطر العنوان الطويل */
+.fs-addr-btn::before{content:none}
+.fs-addr-inline .fs-addr-btn{padding:5px 11px;font-size:13px;gap:5px}
+.fs-addr-ic{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:0 0 auto}
+.fs-addr-ic svg{width:14px;height:14px;display:block;fill:currentColor}
+
+/* v8-50: شارة «مستني من N يوم» على كارت العميل */
+.fs-wait-chip{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 10px;border-radius:999px;background:#eef5ff;border:1px solid #b9d3f2;color:#2f6fd0;font-size:12px;font-weight:700;align-self:flex-start}
+.fs-wait-ic{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex:0 0 auto}
+.fs-wait-ic svg{width:13px;height:13px;display:block;fill:currentColor}
+
+/* v8-50: وضع «ابدأ جولة» */
+.fs-tour{position:fixed;inset:0;z-index:80;background:#eef4fb;overflow-y:auto;padding:14px 12px 30px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.fs-tour-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fs-tour-title{font-size:17px;font-weight:800;color:#12325c}
+.fs-tour-close{border:1px solid #b9d3f2;background:#fff;color:#2f6fd0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700}
+.fs-tour-hint{margin:0;font-size:13px;color:#5d7391;line-height:1.6}
+.fs-tour-towns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fs-tour-town{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid #cfe0f5;background:#fff;color:#12325c;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.fs-tour-count{font-size:12px;font-weight:600;color:#2f6fd0;background:#eef5ff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.fs-tour-card{background:#fff;border:1px solid #d9e6f6;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.fs-tour-name{font-size:18px;font-weight:800;color:#12325c}
+.fs-tour-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fs-tour-stats{display:flex;gap:10px;justify-content:space-between;border-top:1px solid #eaf1fa;padding-top:8px}
+.fs-tour-stats>span{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.fs-tour-k{font-size:11px;color:#7b8ea8}
+.fs-tour-v{font-size:15px;font-weight:700;color:#12325c}
+.fs-tour-nav{display:flex;gap:8px}
+.fs-tour-nav>*{flex:1}
+
+/* v8-50: خريطة البلد جوه الجولة */
+.fs-tour-map{display:flex;flex-direction:column;gap:6px}
+.fs-tour-map iframe{width:100%;height:170px;border:0;border-radius:12px;background:#e7eef8;display:block}
+.fs-tour-maplink{align-self:flex-start;font-size:12px;font-weight:700;color:#2f6fd0;text-decoration:none;background:#eef5ff;border:1px solid #b9d3f2;border-radius:999px;padding:4px 10px}
+
+/* v8-50: ملخص آخر اليوم */
+.fs-recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fs-recap-cell{background:#fff;border:1px solid #d9e6f6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.fs-recap-k{font-size:11px;color:#7b8ea8}
+.fs-recap-v{font-size:18px;font-weight:800;color:#12325c}
+.fs-recap-block{background:#fff;border:1px solid #d9e6f6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.fs-recap-h{font-size:13px;font-weight:800;color:#2f6fd0}
+.fs-recap-towns,.fs-recap-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fs-recap-towns li,.fs-recap-rows li{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#12325c;border-bottom:1px solid #f0f5fc;padding-bottom:5px}
+.fs-recap-towns li span:last-child,.fs-recap-rows li span:last-child{color:#5d7391;font-weight:600;white-space:nowrap}
+
+/* v8-50: أزرار الترتيب */
+.fs-sort-row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.fs-sort-chip{border:1px solid #b9d3f2;background:#fff;color:#2f6fd0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.fs-sort-chip.is-on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+
+/* v8-50: مسار البلد + شريط الأوفلاين */
+.fs-tour-route{display:block;text-align:center;font-size:13px;font-weight:800;color:#fff;background:#2f6fd0;border-radius:999px;padding:10px 14px;text-decoration:none}
+.fs-offline-bar{background:#fff4d6;border:1px solid #f0cf85;color:#7a5a12;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;margin:0 12px 8px;text-align:center}
+
+/* v8-50: اقتراحات النهاردة (تنبيه ذكي) */
+.fs-nudge{background:#fff;border:1px solid #d9e6f6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.fs-nudge-h{font-size:13px;font-weight:800;color:#2f6fd0}
+.fs-nudge-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fs-nudge-list li{display:flex;align-items:center;gap:6px}
+.fs-nudge-item{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4f8ff;border:1px solid #dbe8f8;border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer;text-align:right}
+.fs-nudge-name{font-size:14px;font-weight:800;color:#12325c}
+.fs-nudge-why{font-size:12px;color:#5d7391}
+.fs-nudge-x{width:30px;height:30px;flex:0 0 auto;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#7b8ea8;font-size:16px;line-height:1;cursor:pointer}
+
+/* v8-50: صورة كارت العميل */
+.fs-card-shot{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.fs-shot-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #b9d3f2;background:#f4f8ff;color:#2f6fd0;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.fs-shot-prev{width:100%;max-height:200px;object-fit:contain;border-radius:12px;border:1px solid #dbe8f8;background:#fff}
+.fs-shot-msg{font-size:12px;color:#5d7391;font-weight:600}
+
+/* v8-50: ملاحظة صوتية على العميل */
+.fs-vnote{display:flex;flex-direction:column;gap:6px;background:#f7faff;border:1px solid #dbe8f8;border-radius:12px;padding:8px 10px}
+.fs-vnote-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fs-vnote-audio{width:100%;height:36px}
+.fs-vnote-err{font-size:12px;color:#b45309;font-weight:700}
+
+/* v8-50: بلد ضد بلد */
+.fs-towncmp{background:#fff;border:1px solid #d9e6f6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.fs-towncmp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fs-towncmp-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:#12325c}
+.fs-towncmp-num{color:#2f6fd0;white-space:nowrap}
+.fs-towncmp-bar{height:7px;border-radius:999px;background:#eaf1fa;overflow:hidden;margin:4px 0}
+.fs-towncmp-bar span{display:block;height:100%;background:#2f6fd0;border-radius:999px}
+.fs-towncmp-meta{font-size:11px;color:#7b8ea8}
+
+/* v8-50: خطة بكرة */
+.fs-plan{background:#e5f1fd;border:1px solid #4b93f780;border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:9px}
+.fs-plan-h{font-size:16.5px;font-weight:800;color:#1d4f8f;line-height:1.4}
+.fs-plan-names{font-size:12px;color:#5d7391;line-height:1.6}
+.fs-plan-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* v8-50: المصروفات */
+.fs-exp-cats{display:flex;gap:6px;flex-wrap:wrap}
+.fs-exp-field{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #d9e6f6;border-radius:12px;padding:8px 10px}
+.fs-exp-field span{font-size:12px;color:#7b8ea8;font-weight:700}
+.fs-exp-field input{border:1px solid #dbe8f8;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;color:#12325c;background:#f9fbff}
+
+/* v8-50: أرقام الشهر */
+.fs-monthstrip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+
+/* v8-50: أرشيف الشهور */
+.fs-archive{background:#fff;border:1px solid #d9e6f6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+
+/* v8-50: صيانة المكنة */
+.fs-maint{display:flex;flex-direction:column;gap:6px;background:#f7faff;border:1px solid #dbe8f8;border-radius:12px;padding:8px 10px}
+.fs-maint-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#12325c}
+.fs-maint-due{color:#b45309}
+.fs-maint-ok{color:#5d7391;font-weight:700}
+.fs-maint-row{display:flex;gap:6px;align-items:center}
+.fs-maint-row input{flex:1;border:1px solid #dbe8f8;border-radius:10px;padding:6px 8px;font:inherit;font-size:14px;color:#12325c;background:#fff}
+.fs-maint-chip{background:#fff4d6;border-color:#f0cf85;color:#7a5a12}
+
+/* v8-50: تذاكر الأعطال */
+.fs-fault-chip{background:#fde8e8;border-color:#f3b4b4;color:#a01b1b}
+
+/* v8-50: تنبيه العطل المتأخر */
+.fs-nudge-item.fs-fault-late{background:#fdecec;border-color:#f3b4b4}
+.fs-nudge-item.fs-fault-late .fs-nudge-why{color:#a01b1b;font-weight:800}
+
+/* v8-50: تحصيل سريع من الكارت */
+.fs-tour .fs-recap-cell{background:#f4f8ff}
+
+/* v8-50: نسخة الكمبيوتر والطباعة */
+@media (min-width: 900px){
+  .collect-clients{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .collect-client{margin:0}
+  .collect-nav{max-width:1100px;margin:0 auto}
+  #root{max-width:1200px;margin:0 auto}
+  .fs-tour{max-width:820px;margin:0 auto;left:50%;right:auto;transform:translateX(-50%);width:100%;border-radius:18px;box-shadow:0 10px 40px rgba(18,50,92,.18);inset:auto;top:24px;bottom:24px}
+}
+@media print{
+  body{background:#fff}
+  .collect-nav,.collect-status-buttons,.collect-actions,.fs-sort-row,.collect-primary,.collect-tint,.fs-plan,.fs-nudge,.fs-monthstrip,.fs-offline-bar,.fs-tour-close,.collect-contact-icons{display:none !important}
+  .collect-clients{display:block}
+  .collect-client{border:1px solid #bbb;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .fs-tour{position:static;box-shadow:none;inset:auto;transform:none;max-width:none}
+  .fs-recap-v,.fs-tour-v,.collect-cell-v{color:#000}
+}
+
+/* v8-50: خريطة العملاء */
+.fs-bigmap{height:60vh;min-height:320px;border-radius:14px;border:1px solid #d9e6f6;background:#e7eef8}
+.fs-bigmap .leaflet-container{background:#e7eef8}
+
+/* v8-50: طلب مكنة + تصحيح مكان الطبقات على الكمبيوتر */
+.fs-req-chip{background:#eef5ff;border-color:#b9d3f2;color:#2f6fd0}
+@media (min-width: 900px){
+  .fs-tour{left:50% !important;right:auto !important;top:24px !important;bottom:24px !important;width:min(860px,92vw) !important;max-width:860px;transform:translateX(-50%) !important}
+}
+
+/* v8-51 month plan week by week */
+.fs-week{border-top:1px solid rgba(20,52,95,.10)}
+.fs-week:first-of-type{border-top:0}
+.fs-week-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 2px;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.fs-week-n{font-weight:700}
+.fs-week-d{color:var(--ds-ink-3,#5b708b);font-size:12px}
+.fs-week-c{margin-inline-start:auto;font-size:12px;color:var(--ds-ink-3,#5b708b)}
+.fs-week-body{padding:0 2px 10px}
+.fs-week-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fs-week-note{font-size:14.5px;line-height:1.75;color:#1d4f8f;margin-bottom:4px}
+
+/* v8-53 device snapshots */
+.fs-snap-list{list-style:none;margin:6px 0 8px;padding:0}
+.fs-snap-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(20,52,95,.08);font-size:13px}
+.fs-snap-row:first-child{border-top:0}
+.fs-snap-at{font-weight:600;font-variant-numeric:tabular-nums}
+.fs-snap-c{color:var(--ds-ink-3,#5b708b);font-size:12px}
+.fs-snap-dl{margin-inline-start:auto;background:#fff;border:1px solid rgba(20,52,95,.18);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;color:inherit;cursor:pointer}
+
+/* v8-55 machine fill */
+.fs-fill-list{list-style:none;margin:6px 0 8px;padding:0}
+.fs-fill-row{padding:8px 0;border-top:1px solid rgba(20,52,95,.08)}
+.fs-fill-row:first-child{border-top:0}
+.fs-fill-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.fs-fill-name{font-weight:600}
+.fs-fill-num{margin-inline-start:auto;color:var(--ds-ink-3,#5b708b);font-size:12px;font-variant-numeric:tabular-nums}
+.fs-fill-bar{height:7px;border-radius:999px;background:rgba(20,52,95,.10);margin:6px 0 4px;overflow:hidden}
+.fs-fill-fill{display:block;height:100%;border-radius:999px;background:#4a86d8}
+.fs-fill-fill.is-near{background:#d8894a}
+.fs-fill-bot{display:flex;align-items:center;gap:8px}
+.fs-fill-meta{font-size:12px;color:var(--ds-ink-3,#5b708b)}
+.fs-fill-btn{margin-inline-start:auto;background:#fff;border:1px solid rgba(20,52,95,.18);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;color:inherit;cursor:pointer}
+.fs-fill-cap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ds-ink-3,#5b708b);padding-top:4px}
+.fs-fill-input{width:90px;margin-inline-start:auto;border:1px solid rgba(20,52,95,.18);border-radius:8px;padding:5px 8px;font:inherit;font-size:12px;text-align:center}
+
+/* v8-56 near me */
+.fs-near-row{padding:8px 0;border-top:1px solid rgba(20,52,95,.08)}
+.fs-near-row:first-child{border-top:0}
+.fs-near-top{display:flex;align-items:center;gap:8px;font-size:13px}
+
+/* v8-60 home order */
+.fs-order-row{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid rgba(20,52,95,.08);font-size:13px}
+.fs-order-row:first-child{border-top:0}
+.fs-order-name{flex:1}
+.fs-order-btn{background:#fff;border:1px solid rgba(20,52,95,.18);border-radius:8px;padding:2px 9px;font:inherit;font-size:12px;color:inherit;cursor:pointer}
+
+/* v8-61 restore confirm + measure chips */
+.fs-restore-confirm{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(216,137,74,.10);border:1px solid rgba(216,137,74,.35)}
+.fs-sort-chip.is-on{background:#4a86d8;color:#fff;border-color:#4a86d8}
+button.fs-sort-chip{cursor:pointer;font:inherit}
+
+/* v8-65 client card: collect + waiting chip on one tight row */
+.fs-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.fs-card-top .fs-wait-inline{margin-top:0;font-size:11px;padding:3px 8px;font-weight:600;gap:4px}
+.collect-client{padding:9px 0}
+.collect-client-actions{gap:6px;margin-top:6px}
+.collect-client-actions button{min-height:34px}
+
+/* v8-66 client card: collect + waiting chip on one tight row */
+.collect-client{padding:9px 0}
+.collect-client-actions{gap:6px;margin-top:6px;align-items:center}
+.collect-client-actions>.fs-wait-inline{flex:0 0 auto;margin-top:0;font-size:11px;padding:3px 8px;font-weight:600;gap:4px;white-space:nowrap;align-self:center}
+.collect-client-actions button{min-height:34px}
+
+/* v8-67 client card: two-column grid (right: collect + waiting, left: rest) */
+.collect-client{padding:9px 0}
+.collect-client-actions{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px;margin-top:6px;align-items:start}
+.collect-client-actions>*{min-width:0;display:flex}
+.fs-cc-main{flex-direction:column;gap:4px;align-items:stretch}
+.fs-cc-main .file-button{min-height:32px;padding:4px 6px;font-size:13px;width:100%}
+.fs-cc-main .fs-wait-inline{margin-top:0;justify-content:center;font-size:11px;padding:3px 4px;white-space:nowrap;flex:0 0 auto}
+.fs-cc-more{flex-wrap:wrap;gap:6px;align-content:start}
+.fs-cc-more>*{display:flex;flex:1 1 calc(50% - 6px);min-width:0}
+.fs-cc-more .file-button{min-height:32px;padding:4px 6px;font-size:13px;width:100%}
+
+/* v8-68 client card action grid (final shape) */
+.collect-client{padding:9px 0}
+.collect-client-actions{display:grid;grid-template-columns:100px minmax(0,1fr);gap:6px;margin-top:6px;align-items:start}
+.collect-client-actions>*{min-width:0;display:flex}
+.fs-cc-main{flex-direction:column;gap:6px;align-items:stretch}
+.fs-cc-main .file-button{min-height:34px;padding:4px 6px;font-size:13px;width:100%}
+.fs-cc-waitbox{display:flex;align-items:center;justify-content:center;min-height:34px;padding:4px 6px;border-radius:12px;border:1px solid rgba(75,147,247,.55);background:var(--collect-tint,#eef5ff);color:#1d4f8f;font-size:12px;font-weight:700;white-space:nowrap}
+.fs-cc-more{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-content:start}
+.fs-cc-more>*{display:flex;min-width:0}
+.fs-cc-more>*:nth-child(1),.fs-cc-more>*:nth-child(2),.fs-cc-more>*:nth-child(3){grid-column:span 2}
+.fs-cc-more>*:nth-child(4),.fs-cc-more>*:nth-child(5){grid-column:span 3}
+.fs-cc-more .file-button{min-height:34px;padding:4px 6px;font-size:13px;width:100%}
+
+/* Client card: status, name and map icon only */
+.fs-client-name-row{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;min-width:0}.fs-client-name-row .fs-lamp{margin-inline-end:0}.fs-client-name-row .collect-client-name{min-width:0;overflow-wrap:anywhere}.fs-client-map-icon{display:inline-grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #b9d3f2;border-radius:10px;background:#eef5ff;color:#2f6fd0;text-decoration:none}.fs-client-map-icon svg{width:18px;height:18px;fill:currentColor}
+
+.fs-client-name-row .collect-contact-icons{gap:5px}.fs-client-name-row .collect-contact-icon{box-sizing:border-box;width:38px;height:38px;border-radius:10px}.fs-client-name-row .fs-client-map-icon{box-sizing:border-box}
+
+
+/* v8-75: coloured icon tiles on home */
+.collect-tint.tile-add .file-button{background:var(--collect-tint);border-color:#4b93f780}
+.collect-tint.tile-broken .file-button{background:var(--collect-tint);border-color:#4b93f780}
+.collect-tint.tile-out .file-button{background:#fdecec;border-color:#f3b4b4}
+.collect-tint.tile-possible .file-button{background:var(--collect-tint);border-color:#4b93f780}
+.tile-add .collect-stat-icon{color:#0b63e5}
+.tile-broken .collect-stat-icon{color:#c98a00}
+.tile-out .collect-stat-icon{color:#c0392b}
+.tile-possible .collect-stat-icon{color:#1f8a4c}
+
+/* v8-75: compact home tiles (8 tiles in two tight rows) */
+.home-tiles-wrap{display:flex;flex-direction:column;gap:6px;margin-top:-8px}
+.home-tiles-wrap .collect-status-buttons{margin-top:0}
+.collect-status-buttons.home-tiles .file-button{padding:4px 2px;gap:5px;min-height:0;height:100%}
+.collect-status-buttons.home-tiles .collect-stat-icon{margin-bottom:0}
+.collect-status-buttons.home-tiles .collect-stat-icon svg{width:36px;height:30px;fill:none;stroke:currentColor}
+.collect-status-buttons.home-tiles .collect-stat-label{min-height:0;font-size:13px;line-height:1.15;font-weight:600}
+.collect-status-buttons.home-tiles .collect-stat-count{font-size:14px;line-height:1.1}
+
+/* nav contact block */
+.nav-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.nav-head .file-control-label{margin:0}
+.nav-contact{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#14345f;direction:rtl;flex:0 0 auto}
+.nav-contact-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#e3efff;color:#0b63e5;text-decoration:none;flex:0 0 auto}
+.nav-contact-icon{display:inline-flex;width:17px;height:17px}
+.nav-contact-icon svg{width:17px;height:17px;display:block}
+.nav-contact-lbl{white-space:nowrap}
+
+/* home search chip */
+.search-chip-label{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid #cfe0f7;border-radius:999px;background:#f4f8ff;color:#14345f;font-size:14px;font-weight:700;line-height:1.3}
+.search-chip-ico{display:inline-flex;width:15px;height:15px;color:#0b63e5}
+.search-chip-ico svg{width:15px;height:15px;display:block;fill:currentColor}
+
+/* tighten home search block */
+.collect-add-head{margin-bottom:-8px}
+.collect-client-search{margin-top:-8px}
+
+/* search chip shares the camera row */
+.collect-client-search .search-chip-label{flex:0 0 auto}
+
+/* search box matches camera/studio boxes */
+.search-box-action{flex:0 0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.search-box-action:active .collect-icon-btn,.search-box-action:focus-visible .collect-icon-btn{background:#dce9fb}
+.search-icon-box{cursor:default}
+.search-icon{display:inline-flex;width:36px;height:30px}
+.search-icon svg{width:22px;height:22px;display:block;fill:currentColor}
+.search-icon img{width:36px;height:30px;display:block;object-fit:contain}
+
+/* tighter tile rows + bigger contact icons */
+.home-tiles-wrap{gap:3px}
+.nav-contact-btn{box-shadow:0 0 0 1px rgba(11,99,229,.10)}
+.home-tiles + .home-tiles{margin-top:-6px}
+.home-tiles-first{margin-top:-4px}
+.home-tiles-rest{margin-top:-6px}
+
+/* header contact: almarai digits, small framed icon boxes */
+.nav-contact{font-family:"FS Arabic","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.nav-contact-lbl{font-size:11.5px;font-weight:700}
+.nav-contact-btn{width:26px;height:26px;border-radius:8px;border:1px solid rgba(75,147,247,.55);background:var(--collect-tint,#eaf2ff);color:#1d4f8f;box-shadow:none}
+.nav-contact-icon{width:15px;height:15px}
+.nav-contact-icon svg{width:15px;height:15px}
+
+
+/* خط عربي للمحتوى العربي فقط (الأرقام والحروف اللاتينية زي ما هي) */
+@font-face{font-family:"FS Arabic";src:url("almarai-ar-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"FS Arabic";src:url("almarai-ar-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"FS Arabic";src:url("almarai-ar-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+:root{--ds-font-display:"FS Arabic","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--ds-font-text:"FS Arabic","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+
+/* v8-75: mic button in the search row */
+.mic-action .collect-icon-btn{width:56px;height:56px}
+.mic-action .collect-icon-btn svg{width:30px;height:30px}
+.mic-action.is-listening .collect-icon-btn{background:#ffe6e6;border-color:#f0a3a3;color:#c0392b}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.28)}70%{box-shadow:0 0 0 9px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.mic-action.is-listening .collect-icon-btn{animation:micPulse 1.1s ease-out infinite}
+
+/* v8-75: voice button inside the client name field */
+.fs-name-row{position:relative;display:block}
+.fs-name-field{display:block}
+.fs-name-row .file-field{padding-inline-end:52px}
+.fs-name-mic{position:absolute;inset-inline-end:10px;bottom:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid rgba(75,147,247,.38);background:#e7f0ff;color:#1d4f8f;cursor:pointer;padding:0}
+.fs-name-mic svg{width:20px;height:20px}
+.fs-name-mic.is-listening{background:#ffe6e6;border-color:#f0a3a3;color:#c0392b;animation:micPulse 1.1s ease-out infinite}
+
+/* v8-75: wide voice box in the new-client form */
+.fs-voice-wide{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;border:1px solid rgba(75,147,247,.55);background:var(--collect-tint,#eaf2ff);color:#1d4f8f;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.fs-voice-wide-ic{display:inline-flex;flex:0 0 auto}
+.fs-voice-wide-ic svg{width:24px;height:24px}
+.fs-voice-wide.is-listening{background:#ffe6e6;border-color:#f0a3a3;color:#c0392b}
+
+/* v8-75: camera icon beside the section heading instead of the wide dashed box */
+.collect-form-block{position:relative}
+.fs-card-mini{position:absolute;top:2px;inset-inline-end:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:#1d4f8f;cursor:pointer}
+.fs-card-mini svg{width:24px;height:24px}
+.fs-card-mini:active{background:#e7f0ff}
+
+/* v8-75: camera icon + word beside the section heading, no divider above the section */
+.collect-form-block{border-top:none;padding-top:0;margin-top:12px}
+.fs-card-mini{top:-10px;width:auto;height:36px;padding:0 8px;gap:7px;font-size:14px;font-weight:700;color:#1d4f8f}
+.fs-card-mini span{line-height:1}
+
+/* v8-75: bigger camera + «صور» beside the section heading */
+.fs-card-mini{height:44px;padding:0 10px;gap:9px;font-size:17px}
+.fs-card-mini svg{width:30px;height:30px}
+
+/* v8-76: search shows every matching client, with a match count */
+.collect-search-count{margin:10px 2px 0;font-size:14px;font-weight:700;color:#1d4f8f}
+
+/* v8-77: client name under every map point, red, readable at every zoom */
+.leaflet-tooltip.fs-map-label{background:transparent;border:0;box-shadow:none;padding:0;color:#d32f2f;font-family:var(--ds-font-text,"Segoe UI",system-ui,Arial,sans-serif);font-weight:800;font-size:11px;line-height:1.15;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+.leaflet-tooltip.fs-map-label:before{display:none}
+
+/* v8-77: back button on every page except the home screen */
+.fs-backbar{display:flex;justify-content:flex-end;margin:8px 0 0;padding:0 2px}
+.fs-back-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;border:1px solid #b9d3f2;background:#e8f1ff;color:#1d4f8f;font:inherit;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fs-back-btn:active{background:#d6e6fb}
+.fs-back-btn .fs-back-ic{display:inline-flex;align-items:center}
+.fs-back-btn svg{width:20px;height:20px}
+.fs-tour-head .fs-back-btn{min-height:36px;font-size:14px;padding:0 13px}
+
+/* v8-78: one-time note about the automatic location capture on save */
+.fs-geo-tip{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#eef6ff;border:1px solid #cfe3fb;color:#1d4f8f;font-size:13px;font-weight:600;line-height:1.45;text-align:center}
+.fs-backbar.is-bottom{margin:20px 0 6px}
+
+/* v8-78: four equal tiles on the home search row (البحث، البحث بالصوت، كاميرا، الاستوديو) */
+.collect-client-search{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start;margin-top:-8px}
+.collect-client-search>.collect-photo-action,
+.collect-client-search>.collect-camera-inline{width:100%;min-width:0;margin:0;flex:initial}
+.collect-client-search>.collect-photo-action{display:flex;flex-direction:column;align-items:center;gap:6px}
+.collect-client-search>.collect-camera-inline{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.collect-camera-inline>.collect-photo-action{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0;margin:0}
+.collect-client-search .collect-icon-btn,
+.collect-client-search .mic-action .collect-icon-btn,
+.collect-client-search .search-icon-box{width:100%;height:56px;min-width:0;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.collect-client-search .collect-icon-btn svg,
+.collect-client-search .mic-action .collect-icon-btn svg{width:28px;height:28px;margin:0 auto}
+.collect-client-search .collect-photo-label{font-size:13px;line-height:1.2;font-weight:700;white-space:nowrap;text-align:center;color:#14345f;width:100%}
+
+/* v8-78: top back button lives in the header row, far left, title stays centred */
+.file-header.has-back{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:8px}
+.file-header.has-back .file-header-gap{grid-column:1}
+.file-header.has-back .file-header-main{grid-column:2;min-width:0;text-align:center}
+.file-header.has-back .file-header-back{grid-column:3;justify-self:end;display:flex;align-items:center}
+.fs-back-btn.is-header{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:12px;justify-content:center}
+.fs-back-btn.is-header svg{width:20px;height:20px}
+.file-header.has-back .file-title{font-size:27px;line-height:1.15}
+.file-header.has-back .file-fact{font-size:13px;line-height:1.3}
+
+.fs-cc-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fs-cc-more>*,.fs-cc-more>*:nth-child(1),.fs-cc-more>*:nth-child(2),.fs-cc-more>*:nth-child(3),.fs-cc-more>*:nth-child(4),.fs-cc-more>*:nth-child(5){grid-column:auto}
+
+.fs-cc-more{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fs-cc-more>*,.fs-cc-more>*:nth-child(1),.fs-cc-more>*:nth-child(2),.fs-cc-more>*:nth-child(3),.fs-cc-more>*:nth-child(4),.fs-cc-more>*:nth-child(5){grid-column:auto}
+.fs-cc-more .file-button{font-size:12.5px;padding:4px 3px;white-space:nowrap;min-height:32px}
+
+.collect-client-actions>.fs-cc-more{flex:1 1 100%;width:100%;min-width:0}
+
+.collect-client-actions{grid-template-columns:minmax(0,1fr)}
+
+.fs-client-name-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.fs-client-name-row .collect-client-name{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-card-town{flex:0 0 auto;max-width:40%;font-size:11px;font-weight:700;color:#4a6a92;background:#e6f0fe;border:1px solid #c9ddf8;border-radius:999px;padding:1px 7px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.fs-tour-title{white-space:nowrap}
+
+.collect-pending-main .fs-client-name-row{flex-wrap:wrap;overflow:visible}
+.collect-pending-main .collect-client-name{white-space:normal;overflow:visible;text-overflow:clip}
+
+.collect-selected-contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.collect-selected-phone{font-size:13.5px;font-weight:700;color:#3f5c82;direction:ltr;unicode-bidi:embed;letter-spacing:.3px}
+.collect-selected-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.collect-status-btn{border:1px solid #b9d3f2;background:#eaf3ff;color:#2f5c93;border-radius:10px;font-size:12.5px;font-weight:700;padding:5px 10px;min-height:30px}
+.collect-status-pop{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.collect-status-confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;background:#fff3f1;border:1px solid #f2c9c2;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#8a3a2e}
+
+.collect-picker-main{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.collect-picker-main .fs-card-line{font-size:12.5px}
+.collect-picker-main{flex:1 1 auto;min-width:0}
+.collect-picker-main>.file-button{font-size:15.5px;font-weight:800;padding:7px 13px;line-height:1.3}
+.collect-picker-main .fs-card-amt{font-size:16.5px}
+.collect-picker-main .fs-card-amt.is-none{font-size:15px}
+.collect-picker-main .fs-card-days{font-size:14px}
+.collect-picker-main .fs-card-line{gap:6px;margin:3px 0 1px}
+.fs-card-amt.is-none{font-size:15.5px}
+.fs-card-days{font-size:14.5px}
+.fs-card-town{font-size:12px;padding:2px 8px}
+.collect-picker-row{flex-wrap:nowrap;align-items:center;gap:8px}
+.collect-picker-main{flex:1 1 0;min-width:0}
+.collect-picker-main>.file-button{font-size:17px;font-weight:800;padding:7px 13px;align-self:flex-start;max-width:100%}
+.collect-picker-row>a{flex:0 0 auto;font-size:13.5px;padding:6px 10px}
+.collect-picker{gap:6px;margin:6px 0 4px}
+.collect-picker-main .fs-card-line{margin:2px 0 0}
+.collect-picker-actions{display:flex;gap:6px;width:100%;margin-top:6px;align-items:stretch}
+.collect-picker-actions>a,.collect-picker-actions>button{flex:1 1 0;min-width:0;font-size:12.5px;font-weight:700;padding:6px 2px;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:32px}
+.collect-picker-main .collect-status-pop{margin-top:4px}
+.collect-picker-main .collect-status-confirm{margin-top:4px}
+.collect-picker-actions>a,.collect-picker-actions>button{font-size:11.5px;padding:6px 1px;min-height:32px;letter-spacing:0}
+.collect-picker-actions{gap:5px}
+.collect-picker-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:6px}
+.collect-picker-actions>a,.collect-picker-actions>button{min-width:0;font-size:12.5px;font-weight:700;padding:6px 2px;min-height:32px;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.fs-run-total{font-weight:800;color:#12325c}
+.collect-picker-top>.file-button,.collect-picker-main>.file-button,.collect-picker-main>.file-button[data-variant=secondary]{color:#0b1520!important}
+.collect-client-name{color:#0b1520!important}
+.collect-picker-row+.collect-picker-row{border-top:1px solid #cfe0f2!important;padding-top:10px;margin-top:2px}
+.collect-clients>li+li{border-top:1px solid #e2ebf6;padding-top:10px}
+
+.collect-picker-top>.file-button{font-size:15.5px;font-weight:800;padding:7px 13px;line-height:1.3}.collect-picker-top>.file-button{font-size:17px;font-weight:800;padding:7px 13px;align-self:flex-start;max-width:100%}
+.collect-picker-top{display:flex;align-items:center;gap:8px;min-width:0}
+.collect-picker-top>.file-button{flex:1 1 auto;min-width:0;justify-content:flex-start;text-align:right;border-color:transparent;background:transparent;padding-left:0}
+.collect-picker-top>a.file-button{flex:0 0 auto;border-color:var(--ds-hairline);background:#fff;padding:6px 12px;font-size:15px;font-weight:700;color:#0b1520!important}
+.collect-picker-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.collect-picker-actions>.file-button{width:100%;font-size:15px;font-weight:700;padding:7px 4px;min-height:36px}
+.collect-maps-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.collect-maps-row>a.file-button{font-size:15px;font-weight:700;padding:7px 12px}
+.collect-paste-row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.collect-paste-input{flex:1 1 auto;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--ds-hairline);border-radius:var(--ds-radius);background:#fff;color:var(--ds-ink)}
+.collect-paste-row>.file-button{flex:0 0 auto;font-size:15px;font-weight:700;padding:7px 12px}
+.fs-geo-ask>a.file-button{font-size:15px;font-weight:700;padding:6px 12px}
+.collect-picker-main{display:flex;flex-direction:column;gap:6px}
+.collect-picker-top{order:1}
+.collect-picker-main>.fs-card-line{order:2}
+.collect-picker-actions{order:3}
+.collect-status-pop,.collect-status-confirm{order:4}
+.fs-brand-logo{width:40px;height:40px;object-fit:contain;display:block;margin:0 auto 4px}
+.fs-tab-logo{width:30px;height:30px;object-fit:contain;display:block}
+.collect-tab.is-active .fs-tab-logo{filter:brightness(0) invert(1)}
+.collect-picker-top>a.collect-loc-btn{flex:0 0 auto;width:38px;height:38px;min-width:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#eaf2fd;border:1.5px solid #9dc2ee;border-radius:12px;color:#2b6ecd}
+.collect-loc-ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px}
+.collect-loc-ico svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.collect-picker-top>a.file-button{flex:0 0 auto;width:40px;height:40px;min-width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#eaf2fd;border:1.5px solid #9dc2ee;border-radius:12px;color:#2b6ecd;box-shadow:none}
+.collect-picker-top>a.file-button svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.collect-picker-top>a.file-button:hover{background:#dfeafc}
+.collect-picker-top>a.file-button{background:#e2edfc;border:1.5px solid #8cb9ec}
+.collect-picker-top>a.file-button svg{width:21px;height:21px;fill:#2565c8;stroke:none}
+.collect-tab-icon img{width:36px;height:30px;display:block;object-fit:fill}
+.collect-stat-icon img{width:36px;height:30px;display:block;object-fit:fill}
+.collect-stat-icon img.fs-tile-wide{width:44px;height:30px;object-fit:fill}
+
+
+/* v8-139: bigger, wider home icons */
+.collect-tab-icon img{width:50px!important;height:37px!important;object-fit:contain!important}
+.collect-tint .collect-stat-icon img{width:50px!important;height:37px!important;object-fit:contain!important}
+.collect-icon-btn img{width:46px!important;height:34px!important;object-fit:contain!important}
+.search-icon{width:46px!important;height:34px!important}
+.search-icon img{width:46px!important;height:34px!important;object-fit:contain!important}
+.fs-plan-actions .file-button img.fs-btn-icon{width:30px!important;height:30px!important;object-fit:contain!important;vertical-align:-7px!important}
+
+/* v8-140: reports page tidy */
+.collect-nav.is-compact .nav-head{margin-bottom:4px}
+.collect-nav.is-compact .collect-tab-row{gap:5px;overflow-x:auto;padding-bottom:2px}
+.collect-nav.is-compact .collect-tab{flex:0 0 auto;height:auto}
+.collect-nav.is-compact .collect-tab .file-button{min-height:0;flex-direction:row;gap:5px;padding:5px 10px;font-size:12.5px;border-radius:999px;line-height:1.2}
+.collect-nav.is-compact .collect-tab-icon{display:none}
+.fs-monthstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 10px}
+.fs-monthstrip .fs-recap-cell{padding:6px 4px;border-radius:10px;gap:1px;align-items:center;text-align:center}
+.fs-monthstrip .fs-recap-k{font-size:10.5px;line-height:1.2}
+.fs-monthstrip .fs-recap-v{font-size:12.5px;font-weight:800;line-height:1.25}
+.fs-towncmp-more{background:none;border:0;padding:6px 2px;font:inherit;font-size:13px;font-weight:700;color:#2f6fd0;text-align:right;cursor:pointer}
+.collect-pending-list .collect-pending-row{padding:7px 10px}
+.collect-pending-list .collect-pending-main{flex-direction:row;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.collect-pending-list .collect-pending-meta{font-size:12px;color:#5b6b7f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.collect-pending-list .fs-client-name-row{flex-wrap:nowrap;overflow:hidden;min-width:0;flex:0 1 auto}
+.collect-pending-list .collect-client-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collect-pending-list .collect-contact-icon,.collect-pending-list .fs-client-map-icon{display:none}
+.collect-pending-list .collect-pending-row .file-button{padding:4px 10px;min-height:0;font-size:13px}
+.fs-rep-quick{gap:5px}
+.fs-rep-quick .file-button{padding:5px 4px;min-height:0;font-size:11.5px;border-radius:12px;gap:2px}
+.fs-rep-quick .collect-stat-icon img,.fs-rep-quick .collect-stat-icon svg{width:26px!important;height:22px!important}
+.fs-rep-quick .collect-stat-label{font-size:11px;line-height:1.15}
+
+/* v8-141: selected-day report inside the reports calendar */
+.fs-cal-day-sum{font-size:12px;font-weight:800;color:#146b3a;text-align:left;padding-top:2px}
+.fs-cal-empty{padding:12px;border-radius:12px;background:#f4f8fd;border:1px dashed #c9dbf2;color:#5b6b7f;font-size:13px;font-weight:700;text-align:center;line-height:1.5}
+
+/* v8-142: store machine row opens its details */
+.collect-store-head.is-tap{cursor:pointer;align-items:center;gap:6px}
+.collect-store-open{margin-inline-start:auto;font-size:11px;font-weight:800;color:#1d4f8f;background:#eef5ff;border:1px solid rgba(75,147,247,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.collect-store-details{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:#f4f8fd;border:1px solid #dbe7f7}
+.collect-store-detail{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px}
+.collect-store-detail-k{color:#5b6b7f;font-weight:700}
+.collect-store-detail-v{color:#14345f;font-weight:800;text-align:left;overflow-wrap:anywhere}
+.collect-store-detail-v.is-low{color:#b3261e}
+
+/* v8-143: سجل المكن card opens the list of customers with no install date */
+.fs-plan-h.is-tap{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;font:inherit;cursor:pointer;text-align:right;padding:0}
+.fs-plan-more{font-size:11.5px;font-weight:800;color:#1d4f8f;background:#eef5ff;border:1px solid rgba(75,147,247,.45);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fs-machine-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:320px;overflow:auto}
+.fs-machine-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;background:#f7fafd;border:1px solid #e3ebf6;font:inherit;text-align:right;cursor:pointer}
+.fs-machine-name{font-size:13.5px;font-weight:700;color:#14345f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-machine-town{font-size:11.5px;font-weight:700;color:#5b6b7f;white-space:nowrap}
+.fs-machine-status{font-size:11px;font-weight:800;color:#146b3a;background:#e3f6e9;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.fs-machine-item{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:10px;background:#f7fafd;border:1px solid #e3ebf6}
+.fs-machine-item .fs-machine-row{background:transparent;border:0;padding:2px 2px 0}
+.fs-machine-date{width:100%;border-radius:8px;border:1px solid #dbe7f7;background:#fff;padding:5px 8px;font:inherit;font-size:12.5px;color:#14345f}
+.fs-machine-msg{font-size:12px;font-weight:800;color:#146b3a;background:#e3f6e9;border-radius:10px;padding:7px 10px;margin-bottom:6px}
+/* v8-143: reports quick row is a single square المصاريف button */
+.fs-rep-quick-sq{display:flex!important;justify-content:flex-start;align-items:center}
+.fs-rep-quick-sq .collect-tint{width:96px}
+.fs-rep-quick-sq .collect-tint button{width:96px!important;height:96px!important;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px!important}
+.fs-rep-quick-sq .collect-stat-icon img,.fs-rep-quick-sq .collect-stat-icon svg{width:34px!important;height:30px!important}
+.fs-rep-quick-sq .collect-stat-label{font-size:12px;line-height:1.15;text-align:center}
+
+/* v8-144: المصاريف opens as a small popup over the current screen */
+.fs-modal-bg{position:fixed;inset:0;z-index:120;background:rgba(12,32,58,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.fs-modal-card{width:100%;max-width:330px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(12,32,58,.28);padding:14px;display:flex;flex-direction:column;gap:10px}
+.fs-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fs-modal-title{font-size:16px;font-weight:800;color:#12325c}
+.fs-modal-x{border:1px solid #b9d3f2;background:#fff;color:#2f6fd0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800}
+.fs-modal-field{display:flex;flex-direction:column;gap:5px}
+.fs-modal-field>span{font-size:12px;font-weight:700;color:#5b6b7f}
+.fs-modal-field input{width:100%;border:1px solid #dbe7f7;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;color:#14345f;background:#f7fafd}
+.fs-modal-actions{display:flex;gap:8px;margin-top:2px}
+.fs-modal-actions>*{flex:1}
+
+/* v8-144: dated expenses list with حذف */
+.fs-exp-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fs-exp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#f7fafd;border:1px solid #e3ebf6}
+.fs-exp-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fs-exp-title{font-size:13px;font-weight:700;color:#14345f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-exp-date{font-size:11.5px;font-weight:700;color:#5b6b7f}
+.fs-exp-amt{font-size:12.5px;font-weight:800;color:#b3261e;white-space:nowrap}
+.fs-exp-del{border:1px solid #f3c4c1;background:#fdecec;color:#b3261e;border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fs-exp-del.is-confirm{background:#f9d5d3;border-color:#e8a9a4}
+
+/* v8-145: expenses button beside محصلناش من مدة, list under them (home page) */
+.fs-stale-row{display:flex;gap:8px;align-items:stretch}
+.fs-stale-row .fs-stale{flex:1 1 auto;min-width:0}
+.fs-stale-exp{flex:0 0 86px;display:flex}
+.fs-stale-exp .collect-tint{width:100%}
+.fs-stale-exp .collect-tint button{width:100%!important;height:100%!important;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px!important}
+.fs-stale-exp .collect-stat-icon img,.fs-stale-exp .collect-stat-icon svg{width:32px!important;height:28px!important}
+.fs-stale-exp .collect-stat-label{font-size:12px;line-height:1.15;text-align:center}
+
+/* v8-148: location strip layout + tighter محصلناش من مدة card */
+.fs-geo-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #dbe7f7}
+.fs-geo-txt{flex:1 1 100%;display:block;font-size:13px;font-weight:700;color:#14345f;line-height:1.6;text-align:right;margin:0}
+.fs-geo-ask>button{align-self:flex-start}
+.fs-geo-ask>a.file-button{align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center}
+.fs-stale{justify-content:flex-start}
+.fs-stale-txt{flex:0 1 auto;min-width:0}
+.fs-stale-n{margin-inline-start:8px}
+.fs-near-note{font-size:11.5px!important;line-height:1.3!important;color:#6b7d92!important;margin-top:2px}
+/* v8-149: قريب مني — the promise line on its own, stronger */
+.fs-near-note{display:flex!important;flex-direction:column;gap:3px;margin-top:2px}
+.fs-near-note-a{font-size:11.5px!important;line-height:1.3!important;color:#6b7d92!important;font-weight:600}
+.fs-near-note-b{font-size:13px!important;line-height:1.3!important;color:#1d4f8f!important;font-weight:800}
+/* v8-150: geo text smaller, maps link gone; near logo on the last text line */
+.fs-geo-txt{font-size:11.5px!important;line-height:1.35!important;color:#6b7d92!important;font-weight:600!important}
+.fs-near-note-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fs-near-note-logo{display:inline-flex;align-items:center;flex:0 0 auto}
+.fs-near-note-logo img{width:30px!important;height:30px!important;object-fit:contain;display:block;margin:0!important;vertical-align:middle}
+/* v8-153: date field reads left-to-right with a clear Arabic label */
+.fs-machine-date-wrap{display:flex;align-items:center;gap:8px;margin-top:4px}
+.fs-machine-date-lbl{font-size:11px;font-weight:700;color:#5b6b7f;white-space:nowrap}
+.fs-machine-date{direction:ltr!important;text-align:left;flex:1 1 auto;unicode-bidi:plaintext}
+.fs-machine-date::-webkit-datetime-edit{direction:ltr;unicode-bidi:plaintext;text-align:left}
+
+/* preview: تقرير التحصيل page */
+.fs-cr-open{margin-top:8px}
+.fs-cr-open .collect-tint button,.fs-cr-open button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.fs-cr-open .collect-stat-icon img,.fs-cr-open .collect-stat-icon svg{width:24px;height:24px}
+.fs-cr-sort{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.fs-cr-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fs-cr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;background:#f7fafd;border:1px solid #e3ebf6}
+.fs-cr-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fs-cr-name{font-size:13.5px;font-weight:800;color:#14345f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-cr-meta{font-size:11.5px;font-weight:600;color:#5b6b7f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-cr-amt{font-size:13px;font-weight:800;color:#146b3a;white-space:nowrap}
+.fs-cr-sum{font-size:12.5px;font-weight:800;color:#1d4f8f;background:#eef5ff;border:1px solid rgba(75,147,247,.4);border-radius:999px;padding:4px 12px}
+/* preview: keep the four sort chips on one row at phone width */
+.fs-cr-sort{display:flex;flex-wrap:nowrap!important;gap:6px;align-items:stretch}
+.fs-cr-sort .fs-sort-chip{flex:0 1 auto;font-size:12px!important;padding:7px 9px!important;white-space:nowrap}
+
+/* preview: تقرير التحصيل as a square tile beside المصاريف */
+.fs-stale-cr{flex:0 0 76px;display:flex}
+.fs-stale-cr .collect-tint{width:100%}
+.fs-stale-cr .collect-tint button{width:100%!important;height:100%!important;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px!important}
+.fs-stale-cr .collect-stat-icon svg{width:30px!important;height:30px!important;display:block}
+.fs-stale-cr .collect-stat-label{font-size:11.5px;line-height:1.15;text-align:center}
+.fs-stale-exp{flex:0 0 76px}
+
+/* preview: keep the محصلناش card readable now that two squares share the row */
+.fs-stale-row .fs-stale{padding:8px 10px;gap:8px}
+.fs-stale-row .fs-stale-k{font-size:13px;line-height:1.2}
+.fs-stale-row .fs-stale-s{font-size:11px;line-height:1.25}
+.fs-stale-row .fs-stale-n{font-size:17px;margin-inline-start:4px}
+.fs-stale-row .fs-stale-icon{width:18px;height:18px}
+.fs-stale-row .fs-stale-icon svg{width:18px;height:18px}
+.fs-stale-exp .collect-stat-icon img{width:30px!important;height:26px!important}
+.fs-stale-cr .collect-stat-icon svg{width:28px!important;height:28px!important}
+
+/* preview: عطلان / لسه هينزل popups, same shell as مصروف */
+.fs-ss-card{max-height:82vh;display:flex;flex-direction:column}
+.fs-ss-list{list-style:none;margin:0;padding:0 0 4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fs-ss-list .fs-nudge-item{width:100%}
+.fs-ss-empty{padding:14px 6px;text-align:center;font-size:13px;color:#5b6b7f}
+/* preview: popup bodies (ملخص يومي / إضافة عميل) */
+.fs-ss-body{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:2px 2px 6px;min-height:0}
+.fs-ss-body .fs-recap-grid{gap:8px}
+.fs-ss-body .collect-form-block{padding:0;border:0;background:transparent}
+/* preview: خريطة العملاء in a window */
+.fs-map-card{height:84vh;max-height:84vh}
+.fs-map-card .fs-ss-body{flex:1 1 auto;min-height:0}
+.fs-map-card .fs-bigmap{flex:1 1 auto;height:auto;min-height:420px}
+/* typed date fields: يوم/شهر/سنة */
+.fs-date-text{direction:rtl;text-align:right;font-family:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid rgba(75,147,247,.55);background:var(--collect-tint,#eef5ff);color:#123a63;min-width:0;letter-spacing:.5px}
+.fs-date-text::placeholder{color:#1d4f8f99;letter-spacing:0}
+.fs-date-text:focus{outline:2px solid #4b93f780;outline-offset:1px}
+.fs-maint-row .fs-date-text{flex:1 1 auto}
+/* client details inside a window */
+.fs-ss-body .collect-client-page,.fs-ss-body>.fs-client{min-height:0}
+
+/* v8-158: bigger list rows in status windows + in-row status button + hidden scrollbar */
+.fs-ss-list,.fs-ss-body{scrollbar-width:none;-ms-overflow-style:none}
+.fs-ss-list::-webkit-scrollbar,.fs-ss-body::-webkit-scrollbar{width:0;height:0;display:none}
+.fs-ss-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fs-ss-row .fs-nudge-item{flex:1 1 0;width:auto;min-width:0;padding:10px 12px;gap:3px}
+.fs-ss-list .fs-nudge-name{font-size:16.5px;line-height:1.3;font-weight:800}
+.fs-ss-list .fs-nudge-why{font-size:13.5px;line-height:1.35}
+.fs-row-status-btn{flex:0 0 auto;border:1px solid #b9d3f2;background:#eaf3ff;color:#2f5c93;border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;padding:8px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fs-row-status-btn.is-on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.fs-row-status-pop{flex:0 0 100%;display:flex;gap:6px;flex-wrap:wrap;padding:2px 2px 4px}
+.fs-row-status-pop .fs-sort-chip{font-size:12.5px!important;padding:7px 11px!important}
+.fs-row-status-pop .fs-sort-chip.fs-row-out{color:#8b1b1b;border-color:#e9b7b7;background:#fff6f6}
+.fs-row-status-pop .fs-sort-chip.fs-row-out.is-on{background:#8b1b1b;border-color:#8b1b1b;color:#fff}
+.fs-row-status-confirm{flex:0 0 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff3f1;border:1px solid #f2c9c2;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#8a3a2e}
+
+/* v8-159: home three-tile row, near-me window, map cache */
+.fs-stale-row.fs-three .fs-stale-exp,.fs-stale-row.fs-three .fs-stale-cr,.fs-stale-row.fs-three .fs-stale-near{flex:1 1 0;min-width:0}
+.fs-stale-near{display:flex}
+.fs-stale-near .collect-tint{width:100%}
+.fs-stale-near .collect-tint button{width:100%!important;height:100%!important;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px!important}
+.fs-stale-near .collect-stat-icon img,.fs-stale-near .collect-stat-icon svg{width:30px!important;height:30px!important;object-fit:contain;display:block}
+.fs-stale-near .collect-stat-label{font-size:11.5px;line-height:1.15;text-align:center}
+.fs-stale-row2{margin-top:8px}
+.fs-stale-row2 .fs-stale{width:100%}
+.fs-ss-body .fs-plan{display:flex!important}
+.fs-fill-bot{flex-wrap:wrap;gap:6px}
+.fs-fill-btn.fs-fill-loc{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.fs-ss-body .fs-plan-h{display:none}
+
+/* v8-160: bigger icons in the three-tile row */
+.fs-stale-exp .collect-stat-icon img{width:46px!important;height:34px!important;object-fit:contain!important}
+.fs-stale-exp .collect-stat-icon svg{width:40px!important;height:34px!important}
+.fs-stale-cr .collect-stat-icon img{width:40px!important;height:34px!important;object-fit:contain!important}
+.fs-stale-cr .collect-stat-icon svg{width:36px!important;height:36px!important}
+.fs-stale-near .collect-stat-icon img{width:46px!important;height:34px!important;object-fit:contain!important}
+.fs-stale-near .collect-stat-icon svg{width:40px!important;height:34px!important}
+.fs-stale-row.fs-three .fs-stale-exp .collect-tint button,.fs-stale-row.fs-three .fs-stale-cr .collect-tint button,.fs-stale-row.fs-three .fs-stale-near .collect-tint button{min-height:78px;gap:4px}
+.fs-stale-cr .collect-stat-icon svg{width:38px!important;height:38px!important}
+
+/* v8-161: manual data reload bar */
+.fs-reload{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fs-reload-btn{flex:0 1 auto;min-width:220px;max-width:280px;border:1px solid #b9d3f2;background:#eaf3ff;color:#1d4f8f;border-radius:12px;font:inherit;font-size:13px;font-weight:800;padding:9px 12px;cursor:pointer}
+.fs-reload-btn:active{background:#dbe9fb}
+.fs-reload-msg{flex:1 1 100%;font-size:12px;font-weight:700;color:#2f5c93}
+
+/* v8-165: عطلان grouped by town */
+.fs-town-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e8f1ff;border:1px solid #b9d3f2;border-radius:12px;padding:7px 12px;margin-top:6px}
+.fs-town-name{font-size:14.5px;font-weight:800;color:#1d4f8f}
+.fs-town-count{font-size:12.5px;font-weight:800;color:#fff;background:#2f6fd0;border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+/* v8-169: today's collections line moves beside الأقسام */
+.nav-today{flex:1 1 auto;min-width:0;text-align:center;font-size:12px;font-weight:700;color:#5d7391;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
+
+/* v8-169: lift the sections row closer under the counts line on the home page */
+.file-card > .collect-nav{margin-top:-11px}
+
+/* v8-170: keep the sections row on one line on narrow phones */
+@media (max-width:380px){
+  .nav-head{gap:6px}
+  .nav-head .nav-contact{gap:4px}
+  .nav-today{font-size:11px}
+}
+
+/* v8-171: location button on the انزالات rows */
+.fs-row-loc-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
