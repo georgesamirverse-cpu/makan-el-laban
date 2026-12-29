@@ -1,6 +1,6 @@
 /* First Suite — سطر الإصدار وفحص التحديث */
 (function () {
-  var V = 'v1-4';
+  var V = 'v1-5';
   function buildLine() {
     try {
       if (document.getElementById('fs-build-line')) return;
