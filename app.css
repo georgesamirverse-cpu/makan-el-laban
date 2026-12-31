@@ -866,3 +866,5 @@ button.fs-sort-chip{cursor:pointer;font:inherit}
 
 /* v8-171: location button on the انزالات rows */
 .fs-row-loc-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.ml-since{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff2cc;border:1px solid #f0c36d;border-radius:999px;padding:1px 8px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
