@@ -7,7 +7,7 @@ const CACHE = 'ml-shell-' + VERSION;
 const ASSETS = [
   './',
   './index.html',
-  './app.js?v=v1-7',
+  './app-v7.js?v=v1-7',
   './app.css?v=v1-7',
   './pwa.js?v=v1-7',
   './update.js?v=v1-7',
