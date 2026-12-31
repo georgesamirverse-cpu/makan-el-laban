@@ -1,16 +1,16 @@
 /* First Suite — service worker
    النسخة بتتغير مع كل نشر، والملفات نفسها بتتحمّل بعنوان فيه رقم النسخة،
    فمستحيل تفضل نسخة قديمة عالقة في الكاش. */
-const VERSION = 'v1-6';
+const VERSION = 'v1-7';
 const CACHE = 'ml-shell-' + VERSION;
 
 const ASSETS = [
   './',
   './index.html',
-  './app.js?v=v1-6',
-  './app.css?v=v1-6',
-  './pwa.js?v=v1-6',
-  './update.js?v=v1-6',
+  './app.js?v=v1-7',
+  './app.css?v=v1-7',
+  './pwa.js?v=v1-7',
+  './update.js?v=v1-7',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
